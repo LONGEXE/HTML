@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游APP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/TEST009CSS.css">
+</head>
+<body class="bg-gray-50">
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+        <div class="flex items-center justify-between p-4">
+            <!-- 左侧菜单按钮 -->
+            <button id="menuToggle" class="text-gray-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            
+            <!-- 中间搜索框 -->
+            <div class="flex-1 mx-4 relative">
+                <input type="text" placeholder="搜索目的地、酒店、景点..." 
+                       class="w-full py-2 px-4 bg-gray-100 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <i class="fas fa-search absolute right-4 top-3 text-gray-400"></i>
+            </div>
+            
+            <!-- 右侧搜索按钮 -->
+            <button class="bg-blue-500 text-white p-2 rounded-full">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 左侧菜单 -->
+    <div id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white shadow-xl transform -translate-x-full transition-transform duration-300 z-40">
+        <div class="p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">菜单</h2>
+            <nav class="space-y-4">
+                <a href="#" class="flex items-center text-gray-700 hover:text-blue-500">
+                    <i class="fas fa-home mr-3"></i>首页
+                </a>
+                <a href="#" class="flex items-center text-gray-700 hover:text-blue-500">
+                    <i class="fas fa-hotel mr-3"></i>酒店预订
+                </a>
+                <a href="#" class="flex items-center text-gray-700 hover:text-blue-500">
+                    <i class="fas fa-map-marker-alt mr-3"></i>附近酒店
+                </a>
+                <a href="#" class="flex items-center text-gray-700 hover:text-blue-500">
+                    <i class="fas fa-tag mr-3"></i>今日特价
+                </a>
+                <a href="#" class="flex items-center text-gray-700 hover:text-blue-500">
+                    <i class="fas fa-mountain mr-3"></i>景点推荐
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <main class="pt-16 pb-20">
+        <!-- 功能快捷入口 -->
+        <div class="grid grid-cols-4 gap-4 p-4 bg-white">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-hotel text-blue-500"></i>
+                </div>
+                <span class="text-xs text-gray-600">酒店预订</span>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-map-marker-alt text-green-500"></i>
+                </div>
+                <span class="text-xs text-gray-600">附近酒店</span>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-tag text-red-500"></i>
+                </div>
+                <span class="text-xs text-gray-600">今日特价</span>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-mountain text-purple-500"></i>
+                </div>
+                <span class="text-xs text-gray-600">景点推荐</span>
+            </div>
+        </div>
+
+        <!-- 滚动广告 -->
+        <div class="mx-4 my-4 overflow-hidden rounded-xl">
+            <div id="adSlider" class="flex transition-transform duration-500">
+                <div class="w-full flex-shrink-0">
+                    <img src="https://picsum.photos/400/200?random=1" alt="旅游广告-海滩度假" class="w-full h-32 object-cover">
+                </div>
+                <div class="w-full flex-shrink-0">
+                    <img src="https://picsum.photos/400/200?random=2" alt="旅游广告-山景风光" class="w-full h-32 object-cover">
+                </div>
+                <div class="w-full flex-shrink-0">
+                    <img src="https://picsum.photos/400/200?random=3" alt="旅游广告-城市探索" class="w-full h-32 object-cover">
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点信息列表 -->
+        <div class="px-4">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">热门景点推荐</h3>
+            <div id="attractionsList" class="space-y-4">
+                <!-- 景点项将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航 -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
+        <div class="flex justify-around py-3">
+            <a href="#" class="flex flex-col items-center text-blue-500">
+                <i class="fas fa-home"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-500">
+                <i class="fas fa-compass"></i>
+                <span class="text-xs mt-1">发现</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-500">
+                <i class="fas fa-user"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="./JS/TEST009JS.js"></script>
+</body>
+</html>

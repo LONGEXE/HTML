@@ -1,0 +1,53 @@
+
+/* Emmet演示页面补充样式 */
+.emmet-demo-item {
+    transition: all 0.3s ease;
+}
+
+.emmet-demo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(254, 252, 252, 0.1);
+}
+
+.live-preview-element {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .emmet-input {
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+}
+
+/* 背景 */
+
+/* div {
+  width: 500px;
+  height: 660px;
+  background-color: pink;
+  background-image: url(../img/cat.jpg);
+  background-repeat: repeat-x;
+  
+  background-size: cover;
+  background-size: contain;
+} */
+
+
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+          /* // 透明度 */
+            opacity: 0.1;
+        }
+
+        img {
+            width: 100px;
+            vertical-align: middle;
+        }
